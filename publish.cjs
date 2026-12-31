@@ -4,7 +4,22 @@ const base = "https://salikur-portfolio.netlify.app/";
 const github = "https://github.com/Salikur6";
 const linkedin = "https://www.linkedin.com/in/salikur-islam/";
 const google = '<meta name="google-site-verification" content="VjXvy4hb9LC6jr_Dex6PhoKEuMl6iVEDrwKlxMQ-LdE" />';
-const person = {"@type":"Person","@id":base+"#salikur",name:"Salikur Islam",alternateName:["Salikur","Salik"],url:base,jobTitle:"Frontend Developer",sameAs:[github,linkedin],knowsAbout:["React","Next.js","TypeScript","JavaScript"]};
+const facebook = "https://www.facebook.com/Salikur/";
+const person = {
+  "@type": "Person", "@id": base + "#salikur",
+  name: "Salikur Islam", alternateName: ["Salikur", "Salik", "Salikur6"],
+  url: base, jobTitle: "Frontend Developer",
+  image: base + "assets/img/salikur11.png",
+  sameAs: [github, linkedin, facebook],
+  knowsAbout: ["React", "Next.js", "TypeScript", "JavaScript"]
+};
+const website = {
+  "@type": "WebSite", "@id": base + "#website", url: base,
+  name: person.name, alternateName: ["Salikur", "Salik"],
+  inLanguage: "en", publisher: {"@id":person["@id"]}
+};
+const identityTags = `<meta name="author" content="${person.name}">
+<meta property="og:site_name" content="${website.name}">`;
 const projects = [
   {
     slug:"fitlog", name:"FitLog", product:"Workout planner", tech:"Next.js · TypeScript · Tailwind CSS",
@@ -51,10 +66,10 @@ const nav=`<nav><a href="/"><b>&lt;/&gt;</b> Salikur Islam</a><a href="/#project
 const footer=`<footer id="contact"><strong>Salikur Islam</strong><a href="/contact/">Send a message</a><a href="${linkedin}">LinkedIn</a><a href="${github}">GitHub</a><a href="https://drive.google.com/file/d/1DaEiKKb7Wu6tGWO31D3fKzC_Jl_nnoyB/view?usp=sharing">Résumé</a></footer>`;
 function page(path,title,description,body,entity){
   const url=base+path;
-  const data={"@context":"https://schema.org","@type":path?"WebPage":"ProfilePage",name:title,url,description,mainEntity:entity};
+  const data={"@context":"https://schema.org","@type":path?"WebPage":"ProfilePage","@id":url+"#page",name:title,url,description,inLanguage:"en",isPartOf:website,author:{"@id":person["@id"]},mainEntity:entity};
   write(path,`<!doctype html><html lang="en-GB"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
   <title>${title}</title><meta name="description" content="${description}"><link rel="canonical" href="${url}">
-  ${path?"":google}
+  ${identityTags}
   <meta property="og:title" content="${title}"><meta property="og:description" content="${description}"><meta property="og:url" content="${url}"><meta property="og:type" content="website">
   <meta name="theme-color" content="#081626"><script type="application/ld+json">${JSON.stringify(data)}</script><style>${style}</style></head>
   <body>${nav}<main>${body}</main>${footer}</body></html>`);
@@ -68,10 +83,20 @@ fs.copyFileSync("build/furnituredata.json","build/furnitureData.json");
 // Keep the original HTML body, script order and styles. Only update the homepage head.
 const title="Salikur Islam | Frontend Developer in the UK";
 const description="Explore Salikur Islam’s React, Next.js and TypeScript projects. Try FitLog and DevStack, read the code on GitHub or get in touch.";
-const data={"@context":"https://schema.org","@type":"ProfilePage",name:title,url:base,description,mainEntity:person};
+const data={
+  "@context":"https://schema.org",
+  "@graph":[
+    website,
+    {"@type":"ProfilePage","@id":base+"#profile",name:title,url:base,description,
+     inLanguage:"en",isPartOf:{"@id":website["@id"]},mainEntity:person,
+     author:{"@id":person["@id"]}}
+  ]
+};
 const metadata=`<title>${title}</title>
 <link rel="canonical" href="${base}">
 ${google}
+${identityTags}
+${person.sameAs.map(url=>`<link rel="me" href="${url}">`).join("\n")}
 <meta property="og:title" content="${title}"><meta property="og:description" content="${description}">
 <meta property="og:url" content="${base}"><meta property="og:type" content="website">
 <script type="application/ld+json">${JSON.stringify(data)}</script>`;
