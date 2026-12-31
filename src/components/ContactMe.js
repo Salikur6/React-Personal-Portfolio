@@ -43,8 +43,8 @@ const ContactMe = () => {
                                             <h5>Email</h5>
                                             <p>salikur6@gmail.com</p>
 
-                                            <h5>Location</h5>
-                                            <p>United Kingdom</p>
+                                            <h5>Address</h5>
+                                            <p>Sylhet,Bangladesh</p>
                                         </div>
                                     </div>
                                     <div className="col-lg-7 main-p-remove">
