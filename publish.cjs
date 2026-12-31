@@ -1,4 +1,4 @@
-// Run after react-scripts build. The landing page and case studies need no JavaScript.
+// Keep the React homepage intact. Generate the separate case studies after the React build.
 const fs = require("node:fs");
 const base = "https://salikur-portfolio.netlify.app/";
 const github = "https://github.com/Salikur6";
@@ -65,12 +65,22 @@ for(const [slug,title] of Object.entries(routes)){
   write(slug+"/",original.replace("<head>",'<head><base href="/"><meta name="robots" content="noindex,follow">').replace(/<title>.*?<\/title>/i,"<title>"+title+"</title>").replace("Web site created using create-react-app",title));
 }
 fs.copyFileSync("build/furnituredata.json","build/furnitureData.json");
-page("","Salikur Islam | Frontend Developer in the UK","Explore Salikur Islam’s React, Next.js and TypeScript projects. Try FitLog and DevStack, read the code on GitHub or get in touch.",`
-<header id="about"><small>Frontend developer · United Kingdom</small><h1>Salikur Islam<span>.</span></h1>
-<p class="intro">I build web apps with React, Next.js and TypeScript. I like making small decisions easier, from fitting a workout into your lunch break to choosing tools for your next project.</p>
-<div class="links"><a class="button" href="#projects">Explore my work ↓</a><a href="${github}">View GitHub ↗</a></div></header>
-<section id="projects"><h2>Selected projects</h2><div class="grid">${projects.map((p,i)=>`<article><small>0${i+1} / ${p.product}</small><h3>${p.name}</h3><p>${p.summary}</p><p>${p.tech}</p><div class="links"><a href="/projects/${p.slug}/">Project notes</a><a href="${p.demo}">Live demo ↗</a><a href="${github}/${p.repo}">Code</a></div></article>`).join("")}</div></section>
-<section><h2>Earlier work</h2><p>I also built dashboards for ordering car parts and managing furniture stock.</p><div class="links"><a href="/carproject/">Acura Parts</a><a href="/furnitureproject/">Homely Furniture</a></div></section>`,person);
+// Keep the original HTML body, script order and styles. Only update the homepage head.
+const title="Salikur Islam | Frontend Developer in the UK";
+const description="Explore Salikur Islam’s React, Next.js and TypeScript projects. Try FitLog and DevStack, read the code on GitHub or get in touch.";
+const data={"@context":"https://schema.org","@type":"ProfilePage",name:title,url:base,description,mainEntity:person};
+const metadata=`<title>${title}</title>
+<link rel="canonical" href="${base}">
+${google}
+<meta property="og:title" content="${title}"><meta property="og:description" content="${description}">
+<meta property="og:url" content="${base}"><meta property="og:type" content="website">
+<script type="application/ld+json">${JSON.stringify(data)}</script>`;
+const homepage=original.replace(/<title>.*?<\/title>/i,metadata)
+  .replace("Web site created using create-react-app",description);
+if(!homepage.includes(google)||!homepage.includes(description)||!homepage.includes('id="root"')){
+  throw new Error("Missing React homepage or verification metadata");
+}
+write("",homepage);
 for(const p of projects){
   const repo=github+"/"+p.repo;
   page("projects/"+p.slug+"/",p.name+" – "+p.product+" | Salikur Islam",p.summary,`
@@ -84,3 +94,4 @@ const paths=["",...projects.map(p=>"projects/"+p.slug+"/")];
 fs.writeFileSync("build/sitemap.xml",`<?xml version="1.0" encoding="UTF-8"?>
 <urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">${paths.map(path=>"<url><loc>"+base+path+"</loc></url>").join("")}</urlset>`);
 fs.writeFileSync("build/robots.txt","User-agent: *\nAllow: /\nSitemap: "+base+"sitemap.xml\n");
+
