@@ -20,11 +20,11 @@ const Navbar = () => {
                                 <Link to='/' className="nav-link" aria-current="page" >Home</Link>
                             </li>
                             <li className="nav-item">
-                                <Link className="nav-link" aria-current="page" to='/blogs'>Blogs</Link>
+                                <a href='#about' className="nav-link contact">About Me</a>
                             </li>
 
                             <li className="nav-item">
-                                <a href='#about' className="nav-link contact">About Me</a>
+                                <Link className="nav-link" aria-current="page" to='/blogs'>Blogs</Link>
                             </li>
 
 
