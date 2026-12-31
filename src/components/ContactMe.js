@@ -7,15 +7,17 @@ const ContactMe = () => {
     function sendEmail(e) {
         e.preventDefault();
 
+        const form = e.target;
         emailjs.sendForm('gmail', 'template_wxzutks', e.target, 'PiwMrsmA7Oqpw2Rtr')
             .then((result) => {
                 console.log(result.text);
-                toast('Email Sent Successfully')
+                form.reset();
+                toast('Message sent')
             }, (error) => {
-                console.log(error.text);
+                toast.error("Could not send. Please email salikur6@gmail.com directly.");
             });
 
-        e.target.reset();
+
     }
     return (
         <div>
@@ -41,8 +43,8 @@ const ContactMe = () => {
                                             <h5>Email</h5>
                                             <p>salikur6@gmail.com</p>
 
-                                            <h5>Address</h5>
-                                            <p>Sylhet,Bangladesh</p>
+                                            <h5>Location</h5>
+                                            <p>United Kingdom</p>
                                         </div>
                                     </div>
                                     <div className="col-lg-7 main-p-remove">
