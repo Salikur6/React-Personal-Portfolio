@@ -1,29 +1,29 @@
 import './App.css';
-import Home from './components/Home';
 import { ToastContainer } from 'react-toastify';
 import 'react-toastify/dist/ReactToastify.css';
 import { Route, Routes } from 'react-router-dom';
 import CarManufacturer from './components/CarManufacturer';
-import Navbar from './components/Navbar';
 import FurnituresiteProject from './components/FurnituresiteProject';
 import Blogs from './Blogs';
+import ContactMe from './components/ContactMe';
+import Home from './components/Home';
 
-function App() {
+export default function App() {
   return (
-    <div>
-      <ToastContainer></ToastContainer>
-      <Navbar></Navbar>
+    <>
+      <ToastContainer />
+      <nav style={{display:'flex',flexWrap:'wrap',gap:'1.5rem',padding:'24px 6%',background:'#091529'}}>
+        <a style={{color:'#50e2cc'}} href="/">Salikur Islam</a>
+        <a style={{color:'white'}} href="/#projects">Projects</a>
+        <a style={{color:'white'}} href="/contact/">Contact</a>
+      </nav>
       <Routes>
-        <Route path='/' element={<Home></Home>}></Route>
-        <Route path='/blogs' element={<Blogs></Blogs>}></Route>
-        {/* <Route path='/projectdetails/:id' element={<ProjectsDetails></ProjectsDetails>}></Route> */}
-
-        <Route path='/carproject' element={<CarManufacturer></CarManufacturer>}></Route>
-
-        <Route path='/furnitureproject' element={<FurnituresiteProject></FurnituresiteProject>}></Route>
+        <Route path="/" element={<Home />} />
+        <Route path="/contact" element={<ContactMe />} />
+        <Route path="/blogs" element={<Blogs />} />
+        <Route path="/carproject" element={<CarManufacturer />} />
+        <Route path="/furnitureproject" element={<FurnituresiteProject />} />
       </Routes>
-    </div>
+    </>
   );
 }
-
-export default App;
